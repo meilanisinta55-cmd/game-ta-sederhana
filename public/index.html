@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Pertamaku</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🌐 WebKu</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Halo! Saya <span class="highlight">Web Developer</span> 👋</h1>
+      <p>Selamat datang di website pertama saya yang dibuat dengan Node.js dan di-deploy ke Vercel!</p>
+      <a href="#about" class="btn">Kenali Saya</a>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="about">
+    <h2>✨ Tentang Saya</h2>
+    <div class="about-card">
+      <p>Saya sedang belajar web development. Website ini dibuat menggunakan:</p>
+      <ul>
+        <li>📱 HP Android + Chrome</li>
+        <li>💻 GitHub Codespace</li>
+        <li>🟢 Node.js + Express</li>
+        <li>🚀 Deploy ke Vercel</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="skills">
+    <h2>🛠️ Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">📄</div>
+        <h3>HTML</h3>
+        <div class="progress-bar"><div class="progress" style="width: 90%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h3>CSS</h3>
+        <div class="progress-bar"><div class="progress" style="width: 80%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <h3>JavaScript</h3>
+        <div class="progress-bar"><div class="progress" style="width: 70%"></div></div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🟢</div>
+        <h3>Node.js</h3>
+        <div class="progress-bar"><div class="progress" style="width: 60%"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact">
+    <h2>📬 Hubungi Saya</h2>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="Nama kamu" required>
+      <input type="email" placeholder="Email kamu" required>
+      <textarea placeholder="Pesan kamu..." rows="4" required></textarea>
+      <button type="submit" class="btn">Kirim Pesan 🚀</button>
+    </form>
+    <div id="success-msg" class="success-msg hidden">✅ Pesan berhasil dikirim! (simulasi)</div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Made with ❤️ from HP Android | &copy; 2025 WebKu</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('success-msg').classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        document.getElementById('success-msg').classList.add('hidden');
+      }, 3000);
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
